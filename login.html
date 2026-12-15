@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Login Form</title>
+</head>
+
+<body>
+<form id="loginForm">
+
+<label for="username">Username:</label>
+<input type="text" id="username" required><br><br>
+
+<label for="password">Password:</label>
+<input type="password" id="password" required><br><br>
+
+<button type="submit" id="loginBtn">Login</button>
+
+<p id="errorMessage"></p>
+<p id="attemptsLeft">Attempts left: 3</p>
+
+</form>
+
+<script>
+
+const validUsername = "Londera";
+const validPassword = "what";
+
+let loginAttempts = 0;
+const maxAttempts = 3;
+
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+loginForm.addEventListener("submit", function(event) {
+
+event.preventDefault();
+const username = document.getElementById("username").value;
+const password = document.getElementById("password").value;
+
+if (username === validUsername && password === validPassword) {
+document.getElementById("errorMessage").textContent = "Login successful!";
+
+} else {loginAttempts++;
+document.getElementById("errorMessage").textContent = "Invalid credential.";
+
+let remaining = maxAttempts - loginAttempts;
+
+document.getElementById("attemptsLeft").textContent =
+"Attempts left: " + remaining;
+
+if (loginAttempts >= maxAttempts) {
+loginBtn.disabled = true;
+}
+}
+});
+
+</script>
+
+</body>
+</html>
